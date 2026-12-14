@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://451counter.click/sitemap.xml
