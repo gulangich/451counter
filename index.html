@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050002">
+  <link rel="icon" href="data:,">
+  <!-- SEO -->
+  <title>Сколько дней без блокировок в России — счётчик</title>
+  <meta name="description" content="Счётчик дней без блокировок в России: одно число по центру на тёмном фоне. Дата последней блокировки обновляется вручную.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://451counter.click/">
+  <meta property="og:url" content="https://451counter.click/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Сколько дней без блокировок в России — счётчик">
+  <meta property="og:description" content="Счётчик дней без блокировок в России: одно число по центру на тёмном фоне. Дата последней блокировки обновляется вручную.">
+  <meta property="og:site_name" content="Дней без блокировок">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://451counter.click/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Дней без блокировок в России — счётчик",
+    "description": "Счётчик дней без блокировок в России: одно число по центру на тёмном фоне. Дата последней блокировки обновляется вручную.",
+    "inLanguage": "ru",
+    "url": "https://451counter.click/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <style id="AURORA">
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    html {
+      background: #050002 radial-gradient(130% 100% at 50% 38%, #1a040c 0%, #0b0106 46%, #050002 100%);
+    }
+
+    body {
+      background: transparent;
+    }
+
+    html::before,
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -25vmax;
+      pointer-events: none;
+      filter: blur(60px);
+      will-change: transform, opacity;
+    }
+
+    html::before {
+      z-index: 0;
+      opacity: 0.7;
+      background:
+        radial-gradient(60% 70% at 50% 52%, rgba(96, 0, 18, 0.65) 0%, rgba(96, 0, 18, 0.25) 45%, transparent 74%),
+        radial-gradient(36% 44% at 60% 40%, rgba(255, 0, 34, 0.28) 0%, transparent 70%);
+      animation: aurora-c 37s ease-in-out -19s infinite alternate;
+    }
+
+    body::before {
+      z-index: 1;
+      opacity: 0.7;
+      background:
+        radial-gradient(42% 55% at 28% 30%, rgba(255, 30, 52, 0.50) 0%, rgba(255, 30, 52, 0.16) 46%, transparent 72%),
+        radial-gradient(50% 62% at 74% 68%, rgba(152, 0, 28, 0.55) 0%, rgba(152, 0, 28, 0.20) 48%, transparent 74%);
+      animation: aurora-a 23s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      z-index: 2;
+      opacity: 0.55;
+      background:
+        radial-gradient(46% 54% at 72% 26%, rgba(255, 64, 44, 0.34) 0%, rgba(255, 64, 44, 0.10) 46%, transparent 70%),
+        radial-gradient(56% 66% at 30% 76%, rgba(206, 0, 74, 0.42) 0%, rgba(206, 0, 74, 0.14) 48%, transparent 74%);
+      animation: aurora-b 31s ease-in-out -12s infinite alternate;
+    }
+
+    html::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.05;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    @keyframes aurora-a {
+      from {
+        transform: translate3d(-3.5%, -2.5%, 0) rotate(-7deg) scale(1);
+        opacity: 0.55;
+      }
+      to {
+        transform: translate3d(3.5%, 2.5%, 0) rotate(6deg) scale(1.14);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes aurora-b {
+      from {
+        transform: translate3d(3%, -2%, 0) rotate(8deg) scale(1.1);
+        opacity: 0.4;
+      }
+      to {
+        transform: translate3d(-3%, 2.5%, 0) rotate(-6deg) scale(1);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes aurora-c {
+      from {
+        transform: translate3d(-2%, 2%, 0) rotate(-4deg) scale(1.05);
+        opacity: 0.55;
+      }
+      to {
+        transform: translate3d(2%, -2%, 0) rotate(5deg) scale(1.18);
+        opacity: 0.9;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    #DAYS_NUMBER {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: clamp(72px, 26vmin, 320px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html::before,
+      body::before,
+      body::after {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- SEO: -->
+  <h1 class="sr-only">Дней без блокировок в России</h1>
+  <p class="sr-only">Счётчик дней, прошедших с последней блокировки в России. Дата последней блокировки задаётся вручную.</p>
+  <div id="DAYS_NUMBER"></div>
+
+  <script>
+    // Дата ГГГГ-ММ-ДД:
+    const LAST_BLOCK_DATE = '2026-12-01';
+
+    const last = new Date(LAST_BLOCK_DATE + 'T00:00:00').getTime();
+    const days = Number.isFinite(last)
+      ? Math.max(0, Math.floor((Date.now() - last) / 86400000))
+      : 0;
+
+    document.getElementById('DAYS_NUMBER').textContent = days;
+  </script>
+</body>
+</html>
