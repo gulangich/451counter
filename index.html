@@ -17,6 +17,11 @@
   <meta property="og:site_name" content="Дней без блокировок">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image" content="https://451counter.click/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="1440">
+  <meta property="og:image:alt" content="Счётчик дней без блокировок в России">
+  <meta name="twitter:image" content="https://451counter.click/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -38,6 +43,9 @@
       margin: 0;
       overflow: hidden;
       overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     html {
@@ -270,13 +278,21 @@
       border-bottom: 1px solid rgba(255, 70, 80, 0.28);
     }
 
-    #DAYS_VALUE:hover #DAYS_TOOLTIP,
-    #DAYS_VALUE:focus #DAYS_TOOLTIP,
+    #DAYS_VALUE:focus-visible #DAYS_TOOLTIP,
     #DAYS_VALUE.is-open #DAYS_TOOLTIP {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
       transform: translate(-50%, 0);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #DAYS_VALUE:hover #DAYS_TOOLTIP {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate(-50%, 0);
+      }
     }
 
     #TOOLTIP_DATE {
@@ -288,6 +304,7 @@
     }
 
     #TOOLTIP_EVENT {
+      white-space: pre-line;
       display: block;
     }
 
@@ -372,16 +389,25 @@
     });
     document.addEventListener('click', function () { value.classList.remove('is-open'); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') value.classList.remove('is-open');
+      if (e.key === 'Escape') { value.classList.remove('is-open'); value.blur(); }
     });
     window.addEventListener('resize', placeTooltip);
+    // запрет выделения, копирования и перетаскивания текста
+    ['copy', 'cut', 'selectstart', 'dragstart'].forEach(function (type) {
+      document.addEventListener(type, function (e) { e.preventDefault(); }, true);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      const k = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'x' || k === 'a')) e.preventDefault();
+    }, true);
     const WALL_PHRASES = [
       'С россиян будут брать',
       'Россияне могут навсегда потерять',
       'Россиянам грозит блокировка',
       'Россиянам не будут продавать',
       'Россиян могут уволить',
-      'для россиян ужесточат',
+      'Для россиян ужесточат',
       'Россияне массово не могут',
       'Налоговая возьмётся за россиян',
       'Россиян будут штрафовать'
@@ -395,38 +421,62 @@
 
     function buildWall() {
       wall.textContent = '';
-      const rows = [];
+
+      // замер ширины каждой фразы одним проходом
+      const probeRow = document.createElement('div');
+      probeRow.className = 'wall-row';
+      probeRow.style.visibility = 'hidden';
+      const probes = WALL_PHRASES.map(function (p) {
+        const s = document.createElement('span');
+        s.className = 'wall-group';
+        s.textContent = p + WALL_GAP;
+        probeRow.appendChild(s);
+        return s;
+      });
+      wall.appendChild(probeRow);
+      const widths = probes.map(function (s) {
+        return Math.max(1, s.getBoundingClientRect().width);
+      });
+      wall.removeChild(probeRow);
+
+      const many = WALL_PHRASES.length > 1;
 
       for (let i = 0; i < WALL_ROWS; i++) {
-        const phrase = WALL_PHRASES[i % WALL_PHRASES.length] + WALL_GAP;
+        const first = i % WALL_PHRASES.length;
+        const seq = [first];
+        let total = widths[first];
+        let prev = first;
+        const need = window.innerWidth + widths[first];
+
+        // следующая фраза не равна предыдущей; последняя не равна первой — иначе повтор на шове
+        while (total < need || seq.length < 6 || (many && seq[seq.length - 1] === first)) {
+          let next = Math.floor(Math.random() * WALL_PHRASES.length);
+          if (many && next === prev) next = (next + 1) % WALL_PHRASES.length;
+          seq.push(next);
+          total += widths[next];
+          prev = next;
+        }
+
+        const text = seq.map(function (k) { return WALL_PHRASES[k] + WALL_GAP; }).join('');
+
         const row = document.createElement('div');
         row.className = 'wall-row';
         const track = document.createElement('div');
         track.className = 'wall-track';
         const a = document.createElement('span');
         a.className = 'wall-group';
-        a.textContent = phrase;
+        a.textContent = text;
         const b = document.createElement('span');
         b.className = 'wall-group';
-        b.textContent = phrase;
+        b.textContent = text;
         track.append(a, b);
         row.appendChild(track);
         wall.appendChild(row);
-        rows.push({ phrase: phrase, track: track, a: a, b: b });
+
+        const duration = total / (WALL_SPEED * (0.75 + (i % 5) * 0.12));
+        track.style.animationDuration = duration.toFixed(2) + 's';
+        track.style.animationDelay = (-duration * ((i % 7) / 7)).toFixed(2) + 's';
       }
-
-      const widths = rows.map(function (r) { return r.a.getBoundingClientRect().width; });
-
-      rows.forEach(function (r, idx) {
-        const w = widths[idx] || 1;
-        const repeats = Math.max(2, Math.ceil(window.innerWidth / w) + 1);
-        const text = r.phrase.repeat(repeats);
-        r.a.textContent = text;
-        r.b.textContent = text;
-        const duration = (w * repeats) / (WALL_SPEED * (0.75 + (idx % 5) * 0.12));
-        r.track.style.animationDuration = duration.toFixed(2) + 's';
-        r.track.style.animationDelay = (-duration * ((idx % 7) / 7)).toFixed(2) + 's';
-      });
     }
 
     buildWall();
