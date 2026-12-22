@@ -157,6 +157,55 @@
       font-variant-numeric: tabular-nums;
     }
 
+    #TEXT_WALL {
+      --TEXT_OPACITY: 0.07; /* ПРОЗРАЧНОСТЬ ТЕКСТА: 0 — невидимо, 1 — в полный цвет */
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      opacity: var(--TEXT_OPACITY);
+      color: #ffe3e6;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .wall-row {
+      height: 5vh;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .wall-track {
+      display: inline-flex;
+      width: max-content;
+      animation-name: wall-scroll;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+    }
+
+    .wall-row:nth-child(even) .wall-track {
+      animation-direction: reverse;
+    }
+
+    .wall-group {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 4.1vh;
+      font-weight: 700;
+      line-height: 5vh;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    @keyframes wall-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wall-track { animation: none; }
+    }
     #DAYS_VALUE {
       position: relative;
       display: inline-block;
@@ -273,6 +322,7 @@
   <!-- SEO: -->
   <h1 class="sr-only">Дней без блокировок в России</h1>
   <p class="sr-only">Счётчик дней, прошедших с последней блокировки в России. Дата последней блокировки задаётся вручную.</p>
+  <div id="TEXT_WALL" aria-hidden="true"></div>
   <div id="DAYS_NUMBER">
     <span id="DAYS_VALUE" tabindex="0" aria-describedby="DAYS_TOOLTIP">
       <span id="DAYS_COUNT"></span>
@@ -325,6 +375,67 @@
       if (e.key === 'Escape') value.classList.remove('is-open');
     });
     window.addEventListener('resize', placeTooltip);
+    const WALL_PHRASES = [
+      'С россиян будут брать',
+      'Россияне могут навсегда потерять',
+      'Россиянам грозит блокировка',
+      'Россиянам не будут продавать',
+      'Россиян могут уволить',
+      'для россиян ужесточат',
+      'Россияне массово не могут',
+      'Налоговая возьмётся за россиян',
+      'Россиян будут штрафовать'
+    ];
+
+    const WALL_ROWS = 20;
+    const WALL_SPEED = 26; // скорость движения, пикселей в секунду
+    const WALL_GAP = '\u00A0\u00A0\u00A0';
+
+    const wall = document.getElementById('TEXT_WALL');
+
+    function buildWall() {
+      wall.textContent = '';
+      const rows = [];
+
+      for (let i = 0; i < WALL_ROWS; i++) {
+        const phrase = WALL_PHRASES[i % WALL_PHRASES.length] + WALL_GAP;
+        const row = document.createElement('div');
+        row.className = 'wall-row';
+        const track = document.createElement('div');
+        track.className = 'wall-track';
+        const a = document.createElement('span');
+        a.className = 'wall-group';
+        a.textContent = phrase;
+        const b = document.createElement('span');
+        b.className = 'wall-group';
+        b.textContent = phrase;
+        track.append(a, b);
+        row.appendChild(track);
+        wall.appendChild(row);
+        rows.push({ phrase: phrase, track: track, a: a, b: b });
+      }
+
+      const widths = rows.map(function (r) { return r.a.getBoundingClientRect().width; });
+
+      rows.forEach(function (r, idx) {
+        const w = widths[idx] || 1;
+        const repeats = Math.max(2, Math.ceil(window.innerWidth / w) + 1);
+        const text = r.phrase.repeat(repeats);
+        r.a.textContent = text;
+        r.b.textContent = text;
+        const duration = (w * repeats) / (WALL_SPEED * (0.75 + (idx % 5) * 0.12));
+        r.track.style.animationDuration = duration.toFixed(2) + 's';
+        r.track.style.animationDelay = (-duration * ((idx % 7) / 7)).toFixed(2) + 's';
+      });
+    }
+
+    buildWall();
+
+    let wallTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(wallTimer);
+      wallTimer = setTimeout(buildWall, 250);
+    });
   </script>
 </body>
 </html>
